@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Email Tool</title>
+  <script>
+    async function sendEmail() {
+      const template = document.querySelector('input[name="template"]:checked').value;
+      const task = document.getElementById('task').value;
+
+      const response = await fetch("http://127.0.0.1:5000/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ template, task })
+      });
+
+      const result = await response.json();
+      alert(result.message || result.error);
+    }
+  </script>
+</head>
+<body>
+  <h2>📧 Daily Email Sender</h2>
+
+  <label><input type="radio" name="template" value="start" checked> Morning (What I will do)</label><br>
+  <label><input type="radio" name="template" value="end"> Evening (What I did)</label><br><br>
+
+  <textarea id="task" rows="6" cols="50" placeholder="Enter your task update here..."></textarea><br><br>
+
+  <button onclick="sendEmail()">Send Email</button>
+</body>
+</html>

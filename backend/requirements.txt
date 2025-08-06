@@ -1,0 +1,4 @@
+yagmail
+python-dotenv
+flask 
+flask-cors
